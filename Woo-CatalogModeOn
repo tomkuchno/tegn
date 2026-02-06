@@ -1,0 +1,17 @@
+// Zamiana sklepu w katalog produktów
+// Wyłącz możliwość kupowania
+add_filter('woocommerce_is_purchasable', '__return_false');
+
+// Usuń przycisk "Dodaj do koszyka"
+add_filter('woocommerce_loop_add_to_cart_link', '__return_empty_string');
+add_filter('woocommerce_single_product_summary', function() {
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30);
+}, 1);
+
+// Przekieruj koszyk i checkout
+add_action('template_redirect', function () {
+    if (is_cart() || is_checkout()) {
+        wp_redirect(home_url());
+        exit;
+    }
+});
